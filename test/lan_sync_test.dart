@@ -10,6 +10,11 @@ import 'package:streak/services/lan_sync_protocol.dart';
 
 import 'support/app_harness.dart';
 
+class _RealHttpOverrides extends HttpOverrides {}
+
+Future<T> _withRealHttp<T>(Future<T> Function() action) =>
+    HttpOverrides.runWithHttpOverrides(action, _RealHttpOverrides());
+
 void main() {
   useEmptyStore();
 
@@ -188,12 +193,20 @@ void main() {
   });
 
   group('LanSyncService HTTP sync', () {
-    tearDown(() async {
-      await LanSyncService.instance.stopForTest();
+    HttpOverrides? savedOverrides;
+
+    setUp(() {
+      savedOverrides = HttpOverrides.current;
+      HttpOverrides.global = _RealHttpOverrides();
     });
 
-    test('syncs habits, completions, and media files with a peer', () async {
-      await LocalStore.writeSetting('lanSyncEnabled', true);
+    tearDown(() async {
+      await LanSyncService.instance.stopForTest();
+      HttpOverrides.global = savedOverrides;
+    });
+
+    test('syncs habits, completions, and media files with a peer', () => _withRealHttp(() async {
+        await LocalStore.writeSetting('lanSyncEnabled', true);
       await LocalStore.writeSetting('lanSyncSecret', 'SYNC-2026');
 
       final dataDir = (await appDataDir()).path;
@@ -308,24 +321,24 @@ void main() {
       expect(synced.coverPath, '$dataDir/covers/remote.png');
       expect(File('$dataDir/covers/remote.png').readAsBytesSync(), [9, 8, 7, 6]);
       expect(uploadedFiles['covers/local.png'], [1, 2, 3, 4]);
-      expect(
-        synced.completions.keys,
-        contains(DateTime(2026, 3, 3).dayKey),
-      );
-    });
+        expect(
+          synced.completions.keys,
+          contains(DateTime(2026, 3, 3).dayKey),
+        );
+      }));
 
-    test('server rejects unauthenticated requests with 401', () async {
-      await LocalStore.writeSetting('lanSyncEnabled', true);
-      await LocalStore.writeSetting('lanSyncSecret', 'PAIR-1234');
-      final port = await LanSyncService.instance.startServerForTest();
+    test('server rejects unauthenticated requests with 401', () => _withRealHttp(() async {
+        await LocalStore.writeSetting('lanSyncEnabled', true);
+        await LocalStore.writeSetting('lanSyncSecret', 'PAIR-1234');
+        final port = await LanSyncService.instance.startServerForTest();
 
-      final client = HttpClient();
-      addTearDown(() => client.close(force: true));
-      final req = await client.get('127.0.0.1', port, '/v1/info');
-      final resp = await req.close();
-      await resp.drain<void>();
+        final client = HttpClient();
+        addTearDown(() => client.close(force: true));
+        final req = await client.get('127.0.0.1', port, '/v1/info');
+        final resp = await req.close();
+        await resp.drain<void>();
 
-      expect(resp.statusCode, HttpStatus.unauthorized);
-    });
+        expect(resp.statusCode, HttpStatus.unauthorized);
+      }));
   });
 }
