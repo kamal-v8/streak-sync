@@ -28,7 +28,7 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
     <application
-        android:label="Streak"
+        android:label="Streak+"
         android:name="${applicationName}"
         android:appComponentFactory="com.streak.app.StreakComponentFactory"
         tools:replace="android:appComponentFactory"
@@ -65,7 +65,7 @@
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Streak">
+            android:label="Streak+">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -78,7 +78,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_neutral"
-            android:label="Streak">
+            android:label="Streak+">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -91,7 +91,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_accent"
-            android:label="Streak">
+            android:label="Streak+">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

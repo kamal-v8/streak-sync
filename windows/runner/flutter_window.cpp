@@ -213,7 +213,7 @@ void FlutterWindow::AddTrayIcon() {
   data.hIcon = static_cast<HICON>(LoadImageW(
       GetModuleHandle(nullptr), MAKEINTRESOURCE(IDI_APP_ICON), IMAGE_ICON,
       GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), 0));
-  wcscpy_s(data.szTip, L"Streak");
+  wcscpy_s(data.szTip, L"Streak+");
   Shell_NotifyIconW(NIM_ADD, &data);
   if (data.hIcon != nullptr) DestroyIcon(data.hIcon);
 }

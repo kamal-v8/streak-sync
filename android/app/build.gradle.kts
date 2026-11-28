@@ -31,7 +31,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.streak.app"
+        applicationId = "com.streak.plus"
         minSdk = 28
         targetSdk = 36
         versionCode = flutter.versionCode

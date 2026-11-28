@@ -4,9 +4,9 @@
 
 [Setup]
 AppId={{EB1BEEEF-EC84-4267-A9E7-078FE4863579}
-AppName=Streak
+AppName=Streak+
 AppVersion={#AppVersion}
-AppVerName=Streak {#AppVersion}
+AppVerName=Streak+ {#AppVersion}
 AppPublisher=InlitX
 AppPublisherURL=https://github.com/InlitX/streak
 AppSupportURL=https://github.com/InlitX/streak/issues
@@ -20,7 +20,7 @@ OutputDir=..\build\installer
 OutputBaseFilename=Streak-windows-x64-setup
 SetupIconFile=runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\Streak.exe
-UninstallDisplayName=Streak
+UninstallDisplayName=Streak+
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
@@ -45,8 +45,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Streak"; Filename: "{app}\Streak.exe"; AppUserModelID: "com.streak.app"
-Name: "{autodesktop}\Streak"; Filename: "{app}\Streak.exe"; Tasks: desktopicon; AppUserModelID: "com.streak.app"
+Name: "{autoprograms}\Streak+"; Filename: "{app}\Streak.exe"; AppUserModelID: "com.streak.plus"
+Name: "{autodesktop}\Streak+"; Filename: "{app}\Streak.exe"; Tasks: desktopicon; AppUserModelID: "com.streak.plus"
 
 [Run]
 Filename: "{app}\Streak.exe"; Description: "{cm:LaunchProgram,Streak}"; Flags: nowait postinstall skipifsilent

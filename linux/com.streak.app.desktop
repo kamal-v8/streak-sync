@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Streak
+Name=Streak+
 Comment=A minimal habit tracker that helps you build lasting streaks
 Exec=Streak
 Icon=com.streak.app

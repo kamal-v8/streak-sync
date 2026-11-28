@@ -155,7 +155,7 @@ class MainActivity : FlutterFragmentActivity() {
         aliases.forEach { (name, suffix) ->
             val enabled = name == key
             pm.setComponentEnabledSetting(
-                ComponentName(pkg, pkg + suffix),
+                ComponentName(pkg, "com.streak.app$suffix"),
                 if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                 else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                 PackageManager.DONT_KILL_APP,

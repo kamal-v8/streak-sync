@@ -50,7 +50,7 @@ class FlutterWindow : public Win32Window {
   std::unique_ptr<IslandWindow> island_;
   bool tray_enabled_ = false;
   bool in_tray_ = false;
-  std::wstring tray_open_ = L"Open Streak";
+  std::wstring tray_open_ = L"Open Streak+";
   std::wstring tray_quit_ = L"Quit";
   UINT taskbar_created_ = RegisterWindowMessageW(L"TaskbarCreated");
   bool fullscreen_ = false;

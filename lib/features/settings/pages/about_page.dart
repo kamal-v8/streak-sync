@@ -156,7 +156,7 @@ class _AboutPageState extends State<AboutPage> {
             index: 1,
             delay: _base,
             child: Typewriter(
-              text: 'Streak',
+              text: 'Streak+',
               duration: const Duration(milliseconds: 640),
               delay: const Duration(milliseconds: 120),
               style: nameStyle,
@@ -240,7 +240,7 @@ class _AboutPageState extends State<AboutPage> {
             child: GestureDetector(
               onTap: () => _open('$_kGitHubUrl/blob/main/LICENSE'),
               child: Text(
-                context.l10n.about_legal,
+                '${context.l10n.about_legal}\nBased on Streak by InlitX',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11.5,
