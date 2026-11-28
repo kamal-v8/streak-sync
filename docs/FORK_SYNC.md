@@ -47,5 +47,6 @@ All custom LAN sync code is isolated to minimize merge conflicts:
   - `lib/main.dart` (home-screen widget sync hook in `widgetActionEntrypoint`)
   - `lib/app/home_shell.dart` (`LanSyncService` lifecycle hooks)
   - `lib/features/settings/pages/*settings_page.dart` (one LAN Sync row in Data section)
+  - `.github/workflows/build-apk.yml` (tag-triggered release + debug signing fallback when keystore secrets are unset)
 
 If a future upstream update modifies `settings_page.dart`, `home_shell.dart`, or `AndroidManifest.xml`, resolve the conflict by keeping upstream's changes plus the single LAN Sync row/hook.
