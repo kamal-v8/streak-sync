@@ -3,6 +3,8 @@ name: Build & Release
 on:
   pull_request:
     branches: [main]
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       tag:
@@ -79,9 +81,8 @@ jobs:
   release:
     name: Publish release
     runs-on: ubuntu-latest
-    # Only when manually dispatched with a tag. The notes are generated from the
-    # merged pull requests, and the rest is filled in by hand after publishing.
-    if: github.event_name == 'workflow_dispatch'
+    # Runs on manual dispatch with a tag, or when pushing a v* release tag.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
 
     # Reproducible build: keep the pub cache at a fixed path inside the workspace
     # (/home/runner/work/streak/streak/.pub-cache). F-Droid relocates its build to
@@ -130,6 +131,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "No release keystore configured; falling back to debug signing."
+            exit 0
+          fi
           echo "$KEYSTORE_BASE64" | base64 -d > android/app/streak-release.jks
           cat > android/key.properties <<EOF
           storePassword=$KEYSTORE_PASSWORD
@@ -156,8 +161,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.tag }}
-          name: ${{ inputs.tag }}
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: ${{ inputs.tag || github.ref_name }}
           generate_release_notes: true
           files: |
             build/app/outputs/flutter-apk/Streak-arm64-v8a.apk
@@ -170,7 +175,7 @@ jobs:
     # Runs after the release exists and only adds the zip to it. Kept separate on
     # purpose: if the Windows build ever breaks, the APKs are already published.
     needs: release
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
 
     steps:
       - name: Checkout
@@ -200,13 +205,13 @@ jobs:
       - name: Build the installer
         run: |
           $iscc = (Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe").FullName
-          & $iscc "/DAppVersion=$('${{ inputs.tag }}'.TrimStart('v'))" windows\installer.iss
+          & $iscc "/DAppVersion=$('${{ inputs.tag || github.ref_name }}'.TrimStart('v'))" windows\installer.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Add it to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.tag }}
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
             Streak-windows-x64.zip
             build/installer/Streak-windows-x64-setup.exe
@@ -217,7 +222,7 @@ jobs:
     container: ubuntu:22.04
     timeout-minutes: 30
     needs: release
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
 
     steps:
       - name: Install build dependencies
@@ -248,7 +253,7 @@ jobs:
       - name: Add them to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.tag }}
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
             Streak-linux-x64.tar.gz
             Streak-x86_64.AppImage
