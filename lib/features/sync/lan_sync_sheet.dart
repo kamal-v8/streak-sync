@@ -150,7 +150,10 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
     });
   }
 
-  void _applyOutcome(LanSyncOutcome outcome, {String? peerName}) {
+  void _applyOutcome(
+    ({int brought, String? error, LanPeer? peer}) outcome, {
+    String? peerName,
+  }) {
     if (outcome.error == null) {
       final target = peerName == null ? '' : ' with $peerName';
       _setNotice(
