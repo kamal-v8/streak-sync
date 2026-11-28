@@ -37,7 +37,7 @@ Log a habit in a single tap, keep your momentum, watch your streaks grow, and sy
 
 <a href="https://github.com/kamal-v8/streak-sync/releases"><img alt="Get it on GitHub" src="assets/badges/get-it-on-github.png" height="60" /></a>
 &nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.streak.plus%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fkamal-v8%2Fstreak-sync%22%2C%22author%22%3A%22kamal-v8%22%2C%22name%22%3A%22Streak%2B%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22Streak%2B%20is%20a%20fork%20of%20Streak%20with%20built-in%20peer-to-peer%20LAN%20sync%20between%20your%20phone%20and%20laptop.%20No%20accounts%2C%20no%20cloud%20servers%2C%20no%20ads%2C%20no%20tracking.%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D"><img alt="Get it on Obtainium" src="assets/badges/get-it-on-obtainium.png" height="60" /></a>
+<a href="https://obtainium.imranr.dev/add.html?url=https://github.com/kamal-v8/streak-sync"><img alt="Get it on Obtainium" src="assets/badges/get-it-on-obtainium.png" height="60" /></a>
 
 <br/>
 
@@ -211,7 +211,10 @@ survive the move. Any other CSV works too, as long as it has a habit and a date.
 
 ## Download
 
-[**Obtainium**](https://github.com/ImranR98/Obtainium) is the easiest way on Android: tap the Obtainium badge above or add `https://github.com/kamal-v8/streak-sync` to keep **Streak+** (`com.streak.plus`) updated from [**Releases**](https://github.com/kamal-v8/streak-sync/releases).
+[**Obtainium**](https://github.com/ImranR98/Obtainium) is the easiest way on Android: tap the Obtainium badge above or add `https://github.com/kamal-v8/streak-sync` directly in Obtainium to keep **Streak+** (`com.streak.plus`) updated from [**Releases**](https://github.com/kamal-v8/streak-sync/releases).
+
+> [!TIP]
+> Obtainium initially displays the GitHub repository name (`streak-sync`) before installing and only reads the **Streak+** app name and icon from the installed APK once Android finishes installing it (or after Obtainium refreshes installed package info). In Obtainium's app settings, keep **Auto APK filter by arch** enabled so it picks `Streak-arm64-v8a.apk` automatically.
 
 Streak+ runs on Android, Windows and Linux:
 

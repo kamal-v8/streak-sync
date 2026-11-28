@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:streak/core/database/local_store.dart';
 import 'package:streak/core/utils/app_dirs.dart';
 import 'package:streak/services/backup_service.dart';
@@ -39,6 +40,7 @@ class LanSyncService extends ChangeNotifier {
   static const _periodic = Duration(seconds: 60);
   static const _connectTimeout = Duration(seconds: 8);
   static const _requestTimeout = Duration(seconds: 25);
+  static const _platformChannel = MethodChannel('streak/app_icon');
 
   HttpServer? _server;
   RawDatagramSocket? _discoverySocket;
@@ -217,23 +219,64 @@ class LanSyncService extends ChangeNotifier {
   }
 
   Future<List<String>> localAddresses() async {
-    final ips = <String>[];
+    final preferred = <String>[];
+    final fallback = <String>[];
     try {
       final interfaces = await NetworkInterface.list(
         type: InternetAddressType.IPv4,
         includeLoopback: false,
       );
       for (final iface in interfaces) {
+        final virtual = _isVirtualInterface(iface.name);
         for (final addr in iface.addresses) {
-          if (!addr.isLoopback && !ips.contains(addr.address)) {
-            ips.add(addr.address);
+          if (addr.isLoopback) continue;
+          final ip = addr.address;
+          if (virtual) {
+            if (!fallback.contains(ip) && !preferred.contains(ip)) {
+              fallback.add(ip);
+            }
+          } else if (!preferred.contains(ip)) {
+            preferred.add(ip);
           }
         }
       }
     } catch (e) {
       debugPrint('Could not list network interfaces: $e');
     }
-    return ips;
+    return preferred.isNotEmpty ? preferred : fallback;
+  }
+
+  static bool _isVirtualInterface(String name) {
+    final lower = name.toLowerCase();
+    const prefixes = [
+      'virbr',
+      'docker',
+      'br-',
+      'veth',
+      'vmnet',
+      'vboxnet',
+      'lxc',
+      'lxd',
+      'podman',
+      'cni',
+      'flannel',
+      'dummy',
+      'rmnet',
+    ];
+    for (final prefix in prefixes) {
+      if (lower.startsWith(prefix)) return true;
+    }
+    return false;
+  }
+
+  Future<void> _setAndroidMulticastLock(bool acquire) async {
+    if (!Platform.isAndroid) return;
+    try {
+      await _platformChannel.invokeMethod<void>(
+        'setMulticastLock',
+        {'enabled': acquire},
+      );
+    } catch (_) {}
   }
 
   @visibleForTesting
@@ -289,6 +332,7 @@ class LanSyncService extends ChangeNotifier {
 
   Future<void> _ensureDiscovery() async {
     if (_discoverySocket != null) return;
+    await _setAndroidMulticastLock(true);
     try {
       final socket = await RawDatagramSocket.bind(
         InternetAddress.anyIPv4,
@@ -316,6 +360,7 @@ class LanSyncService extends ChangeNotifier {
     final udp = _discoverySocket;
     _discoverySocket = null;
     udp?.close();
+    await _setAndroidMulticastLock(false);
     notifyListeners();
   }
 

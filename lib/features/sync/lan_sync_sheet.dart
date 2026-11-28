@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:streak/app/theme/app_tokens.dart';
-import 'package:streak/core/utils/app_snackbar.dart';
 import 'package:streak/core/widgets/app_text_field.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/services/lan_sync.dart';
@@ -40,6 +39,8 @@ class _LanSyncSheet extends StatefulWidget {
   State<_LanSyncSheet> createState() => _LanSyncSheetState();
 }
 
+enum _NoticeTone { info, success, error }
+
 class _LanSyncSheetState extends State<_LanSyncSheet> {
   final _hostController = TextEditingController();
   final _portController = TextEditingController(
@@ -47,6 +48,8 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
   );
   List<String> _ips = const [];
   bool _addingHost = false;
+  String? _notice;
+  _NoticeTone _noticeTone = _NoticeTone.info;
 
   @override
   void initState() {
@@ -139,9 +142,39 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
     await sync.setDeviceName(saved);
   }
 
+  void _setNotice(String message, _NoticeTone tone) {
+    if (!mounted) return;
+    setState(() {
+      _notice = message;
+      _noticeTone = tone;
+    });
+  }
+
+  void _applyOutcome(LanSyncOutcome outcome, {String? peerName}) {
+    if (outcome.error == null) {
+      final target = peerName == null ? '' : ' with $peerName';
+      _setNotice(
+        outcome.brought > 0
+            ? 'Synced (${outcome.brought} updates received)$target'
+            : peerName == null
+                ? 'Connected & in sync'
+                : 'Up to date with $peerName',
+        _NoticeTone.success,
+      );
+    } else {
+      _setNotice(outcome.error!, _NoticeTone.error);
+    }
+  }
+
   Future<void> _connectManualHost() async {
     final rawHost = _hostController.text.trim();
-    if (rawHost.isEmpty) return;
+    if (rawHost.isEmpty) {
+      _setNotice(
+        'Enter the other device IP address first (for example 192.168.1.10).',
+        _NoticeTone.info,
+      );
+      return;
+    }
     String host = rawHost;
     int? parsedPort = int.tryParse(_portController.text.trim());
     if (rawHost.contains(':') && !rawHost.startsWith('[')) {
@@ -151,7 +184,10 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
         parsedPort = int.tryParse(parts[1].trim()) ?? parsedPort;
       }
     }
-    setState(() => _addingHost = true);
+    setState(() {
+      _addingHost = true;
+      _notice = null;
+    });
     final outcome = await LanSyncService.instance.syncWithHost(
       host,
       targetPort: parsedPort ?? LanSyncProtocol.defaultPort,
@@ -160,36 +196,87 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
     setState(() => _addingHost = false);
     if (outcome.error == null) {
       _hostController.clear();
-      AppSnackbar.success(
-        context,
-        outcome.brought > 0
-            ? 'Synced (${outcome.brought} updates received)'
-            : 'Connected & in sync',
-      );
-    } else {
-      AppSnackbar.error(context, outcome.error!);
     }
+    _applyOutcome(outcome);
   }
 
   Future<void> _syncNow() async {
+    setState(() => _notice = null);
     final result = await LanSyncService.instance.syncAll();
     if (!mounted) return;
     if (result.syncedPeers == 0 && result.errors.isEmpty) {
-      AppSnackbar.info(
-        context,
+      _setNotice(
         'No devices found yet. Make sure both devices are on the same Wi-Fi with the same pairing code, or add an IP below.',
+        _NoticeTone.info,
       );
       return;
     }
     if (result.errors.isNotEmpty) {
-      AppSnackbar.warning(context, result.errors.first);
+      _setNotice(result.errors.first, _NoticeTone.error);
       return;
     }
-    AppSnackbar.success(
-      context,
+    _setNotice(
       result.broughtChanges > 0
           ? 'Synced ${result.syncedPeers} device(s) · ${result.broughtChanges} updates'
           : 'Synced ${result.syncedPeers} device(s) · Up to date',
+      _NoticeTone.success,
+    );
+  }
+
+  Widget _buildNoticeBanner(BuildContext context, String message, _NoticeTone tone) {
+    final color = switch (tone) {
+      _NoticeTone.error => context.tokens.danger,
+      _NoticeTone.success => context.tokens.success,
+      _NoticeTone.info => context.tokens.warning,
+    };
+    final icon = switch (tone) {
+      _NoticeTone.error => LucideIcons.circleX,
+      _NoticeTone.success => LucideIcons.circleCheck,
+      _NoticeTone.info => LucideIcons.triangleAlert,
+    };
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Icon(icon, size: 17, color: color),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: sheetBodyStyle(context, color: color, size: 13),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAddressChip(BuildContext context, String address) {
+    return ActionChip(
+      avatar: Icon(LucideIcons.copy, size: 14, color: context.colors.primary),
+      label: Text(
+        address,
+        style: TextStyle(
+          fontFamily: 'monospace',
+          fontSize: 12.5,
+          color: context.colors.onSurface,
+        ),
+      ),
+      visualDensity: VisualDensity.compact,
+      onPressed: () {
+        Clipboard.setData(ClipboardData(text: address));
+        _setNotice('Copied $address', _NoticeTone.success);
+      },
     );
   }
 
@@ -203,9 +290,9 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
         builder: (context, _) {
           final sync = LanSyncService.instance;
           final port = sync.activePort ?? sync.port;
-          final ipLabel = _ips.isEmpty
-              ? 'Port $port'
-              : _ips.map((ip) => '$ip:$port').join(' · ');
+          final locale = Localizations.localeOf(context).toString();
+          final bannerText = _notice ?? sync.lastError;
+          final bannerTone = _notice != null ? _noticeTone : _NoticeTone.error;
 
           return SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(20, 4, 20, 20 + bottomInset),
@@ -229,7 +316,7 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
                   ),
                   subtitle: Text(
                     sync.isRunning
-                        ? 'Listening on $ipLabel'
+                        ? 'Listening on port $port'
                         : 'Allows local Wi-Fi connections on port $port',
                   ),
                   value: sync.enabled,
@@ -268,13 +355,35 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
                       'This device',
                       style: sheetOptionStyle(context, size: 15),
                     ),
-                    subtitle: Text('${sync.deviceName} · $ipLabel'),
-                    trailing: IconButton(
-                      icon: const Icon(LucideIcons.pencil, size: 18),
-                      tooltip: 'Rename device',
-                      onPressed: _editDeviceName,
+                    subtitle: Text(sync.deviceName),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(LucideIcons.refreshCw, size: 17),
+                          tooltip: 'Refresh IP addresses',
+                          onPressed: _refreshIps,
+                        ),
+                        IconButton(
+                          icon: const Icon(LucideIcons.pencil, size: 18),
+                          tooltip: 'Rename device',
+                          onPressed: _editDeviceName,
+                        ),
+                      ],
                     ),
                   ),
+                  if (_ips.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 40, bottom: 8),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          for (final ip in _ips)
+                            _buildAddressChip(context, '$ip:$port'),
+                        ],
+                      ),
+                    ),
                   ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
@@ -286,7 +395,10 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
                       'Pairing code',
                       style: sheetOptionStyle(context, size: 15),
                     ),
-                    subtitle: Text(sync.secret),
+                    subtitle: Text(
+                      sync.secret,
+                      style: const TextStyle(fontFamily: 'monospace'),
+                    ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -295,7 +407,7 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
                           tooltip: 'Copy code',
                           onPressed: () {
                             Clipboard.setData(ClipboardData(text: sync.secret));
-                            AppSnackbar.success(context, 'Pairing code copied');
+                            _setNotice('Pairing code copied', _NoticeTone.success);
                           },
                         ),
                         IconButton(
@@ -306,17 +418,6 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
                       ],
                     ),
                   ),
-                  if (sync.lastError != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4, bottom: 8),
-                      child: Text(
-                        sync.lastError!,
-                        style: sheetBodyStyle(
-                          context,
-                          color: context.tokens.danger,
-                        ),
-                      ),
-                    ),
                   const Divider(height: 20),
                   Text(
                     'PAIRED DEVICES',
@@ -344,32 +445,59 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
                           peer.displayName,
                           style: sheetOptionStyle(context, size: 15),
                         ),
-                        subtitle: Text(
-                          peer.lastSyncAt == null
-                              ? '${peer.host}:${peer.port}'
-                              : '${peer.host}:${peer.port} · Synced ${DateFormat.Hm().format(peer.lastSyncAt!)}',
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '${peer.host}:${peer.port}',
+                              style: TextStyle(
+                                fontFamily: 'monospace',
+                                fontSize: 12.5,
+                                color: context.colors.onSurfaceVariant,
+                              ),
+                            ),
+                            Text(
+                              peer.lastSyncAt == null
+                                  ? 'Not synced yet · Tap to sync'
+                                  : 'Synced ${DateFormat.Hm(locale).format(peer.lastSyncAt!)}',
+                              style: sheetBodyStyle(context, size: 12),
+                            ),
+                          ],
                         ),
-                        trailing: IconButton(
-                          icon: const Icon(LucideIcons.trash2, size: 18),
-                          tooltip: 'Remove device',
-                          onPressed: () => sync.removePeer(peer),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(LucideIcons.refreshCw, size: 17),
+                              tooltip: 'Sync with ${peer.displayName}',
+                              onPressed: sync.isSyncing
+                                  ? null
+                                  : () async {
+                                      setState(() => _notice = null);
+                                      final out = await sync.syncWithHost(
+                                        peer.host,
+                                        targetPort: peer.port,
+                                      );
+                                      _applyOutcome(out, peerName: peer.displayName);
+                                    },
+                            ),
+                            IconButton(
+                              icon: const Icon(LucideIcons.trash2, size: 18),
+                              tooltip: 'Remove device',
+                              onPressed: () => sync.removePeer(peer),
+                            ),
+                          ],
                         ),
                         onTap: sync.isSyncing
                             ? null
                             : () async {
+                                setState(() => _notice = null);
                                 final out = await sync.syncWithHost(
                                   peer.host,
                                   targetPort: peer.port,
                                 );
-                                if (!context.mounted) return;
-                                out.error == null
-                                    ? AppSnackbar.success(
-                                        context,
-                                        out.brought > 0
-                                            ? 'Synced (${out.brought} updates)'
-                                            : 'Up to date with ${peer.displayName}',
-                                      )
-                                    : AppSnackbar.error(context, out.error!);
+                                _applyOutcome(out, peerName: peer.displayName);
                               },
                       ),
                   const SizedBox(height: 10),
@@ -406,6 +534,10 @@ class _LanSyncSheetState extends State<_LanSyncSheet> {
                       ),
                     ],
                   ),
+                  if (bannerText != null) ...[
+                    const SizedBox(height: 12),
+                    _buildNoticeBanner(context, bannerText, bannerTone),
+                  ],
                   const SizedBox(height: 14),
                   SizedBox(
                     width: double.infinity,

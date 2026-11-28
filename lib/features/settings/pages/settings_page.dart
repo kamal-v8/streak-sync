@@ -61,7 +61,7 @@ class ClassicSettingsPage extends StatelessWidget {
           Entrance(
             child: _ProfileHeader(
               name: settings.profileName.isEmpty
-                  ? context.l10n.default_user
+                  ? 'John Doe'
                   : settings.profileName,
               photoPath: settings.profilePhoto,
             ),
@@ -1011,23 +1011,30 @@ class _ClassicSupportPage extends StatelessWidget {
         settingsDivider(context),
         LinkRow(
           icon: LucideIcons.star,
-          title: context.l10n.github_star_row,
-          subtitle: context.l10n.github_star_sub,
+          title: 'Star Streak+ on GitHub',
+          subtitle: 'kamal-v8/streak-sync · Fork with LAN sync',
           onTap: () => SettingsActions.openUrl(context, kGitHubUrl),
-        ),
-        settingsDivider(context),
-        LinkRow(
-          icon: LucideIcons.coffee,
-          title: context.l10n.buy_coffee,
-          subtitle: context.l10n.buy_coffee_sub,
-          onTap: () => SettingsActions.openUrl(context, kCoffeeUrl),
         ),
         settingsDivider(context),
         LinkRow(
           icon: LucideIcons.messageSquare,
           title: context.l10n.report_issue,
-          subtitle: context.l10n.report_issue_sub,
+          subtitle: 'Report bugs or sync issues on Streak+',
           onTap: () => SettingsActions.openUrl(context, '$kIssuesUrl/new'),
+        ),
+        settingsDivider(context),
+        LinkRow(
+          icon: LucideIcons.heart,
+          title: 'Original Streak by @InlitX',
+          subtitle: 'InlitX/streak · Thanks to the original creator',
+          onTap: () => SettingsActions.openUrl(context, kUpstreamGitHubUrl),
+        ),
+        settingsDivider(context),
+        LinkRow(
+          icon: LucideIcons.coffee,
+          title: context.l10n.buy_coffee,
+          subtitle: 'Support @InlitX, the original creator of Streak',
+          onTap: () => SettingsActions.openUrl(context, kCoffeeUrl),
         ),
       ],
     );
@@ -1081,13 +1088,20 @@ class _ProfileHeader extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: scheme.surfaceContainerHighest,
-                image: DecorationImage(
-                  image: hasPhoto
-                      ? FileImage(File(filePath)) as ImageProvider
-                      : const AssetImage('assets/profile_default.jpg'),
-                  fit: BoxFit.cover,
-                ),
+                image: hasPhoto
+                    ? DecorationImage(
+                        image: FileImage(File(filePath)),
+                        fit: BoxFit.cover,
+                      )
+                    : null,
               ),
+              child: hasPhoto
+                  ? null
+                  : Icon(
+                      LucideIcons.user,
+                      size: 36,
+                      color: context.tokens.muted,
+                    ),
             ),
           ),
         ),

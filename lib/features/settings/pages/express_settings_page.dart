@@ -291,7 +291,7 @@ class _ProfileHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsController>();
     final name = settings.profileName.isEmpty
-        ? context.l10n.default_user
+        ? 'John Doe'
         : settings.profileName;
     final filePath = settings.profilePhoto.split('?').first;
     final hasPhoto = filePath.isNotEmpty && File(filePath).existsSync();
@@ -310,14 +310,24 @@ class _ProfileHero extends StatelessWidget {
                 height: 72,
                 child: DecoratedBox(
                   decoration: ShapeDecoration(
+                    color: context.colors.surfaceContainerHighest,
                     shape: const ExpressBorder(shape: ExpressShape.cookie),
-                    image: DecorationImage(
-                      image: hasPhoto
-                          ? FileImage(File(filePath)) as ImageProvider
-                          : const AssetImage('assets/profile_default.jpg'),
-                      fit: BoxFit.cover,
-                    ),
+                    image: hasPhoto
+                        ? DecorationImage(
+                            image: FileImage(File(filePath)),
+                            fit: BoxFit.cover,
+                          )
+                        : null,
                   ),
+                  child: hasPhoto
+                      ? null
+                      : Center(
+                          child: Icon(
+                            LucideIcons.user,
+                            size: 28,
+                            color: context.tokens.muted,
+                          ),
+                        ),
                 ),
               ),
             ),
@@ -1021,21 +1031,27 @@ List<Widget> _supportTiles(BuildContext context) {
         ),
         ExpressTile(
           icon: LucideIcons.star,
-          title: context.l10n.github_star_row,
-          subtitle: context.l10n.github_star_sub,
+          title: 'Star Streak+ on GitHub',
+          subtitle: 'kamal-v8/streak-sync · Fork with LAN sync',
           onTap: () => SettingsActions.openUrl(context, kGitHubUrl),
-        ),
-        ExpressTile(
-          icon: LucideIcons.coffee,
-          title: context.l10n.buy_coffee,
-          subtitle: context.l10n.buy_coffee_sub,
-          onTap: () => SettingsActions.openUrl(context, kCoffeeUrl),
         ),
         ExpressTile(
           icon: LucideIcons.messageSquare,
           title: context.l10n.report_issue,
-          subtitle: context.l10n.report_issue_sub,
+          subtitle: 'Report bugs or sync issues on Streak+',
           onTap: () => SettingsActions.openUrl(context, '$kIssuesUrl/new'),
+        ),
+        ExpressTile(
+          icon: LucideIcons.heart,
+          title: 'Original Streak by @InlitX',
+          subtitle: 'InlitX/streak · Thanks to the original creator',
+          onTap: () => SettingsActions.openUrl(context, kUpstreamGitHubUrl),
+        ),
+        ExpressTile(
+          icon: LucideIcons.coffee,
+          title: context.l10n.buy_coffee,
+          subtitle: 'Support @InlitX, the original creator of Streak',
+          onTap: () => SettingsActions.openUrl(context, kCoffeeUrl),
         ),
       ],
     ),
@@ -1083,7 +1099,7 @@ class _FooterState extends State<_Footer> {
         ),
         const SizedBox(height: 14),
         Text(
-          'STREAK $_version'.trim(),
+          'STREAK+ $_version'.trim(),
           style: ExpressType.body.at(
             12,
             weight: 800,

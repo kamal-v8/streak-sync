@@ -17,8 +17,10 @@ import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/express/express_type.dart';
 import 'package:streak/core/minimal/minimal_type.dart';
 
-const _kGitHubUrl = 'https://github.com/InlitX/streak';
-const _kProfileUrl = 'https://github.com/InlitX';
+const _kGitHubUrl = 'https://github.com/kamal-v8/streak-sync';
+const _kForkProfileUrl = 'https://github.com/kamal-v8';
+const _kUpstreamUrl = 'https://github.com/InlitX/streak';
+const _kUpstreamProfileUrl = 'https://github.com/InlitX';
 const _kCoffeeUrl = 'https://ko-fi.com/inlitx';
 const _base = Duration(milliseconds: 340);
 
@@ -167,7 +169,7 @@ class _AboutPageState extends State<AboutPage> {
             index: 2,
             delay: _base,
             child: Typewriter(
-              text: context.l10n.about_subtitle,
+              text: 'Habit tracking with private LAN sync — based on Streak by InlitX.',
               duration: const Duration(milliseconds: 1000),
               delay: const Duration(milliseconds: 380),
               style: subtitleStyle,
@@ -178,7 +180,7 @@ class _AboutPageState extends State<AboutPage> {
             index: 3,
             delay: _base,
             child: Typewriter(
-              text: context.l10n.about_story,
+              text: 'Streak+ builds on Streak with peer-to-peer Wi-Fi/LAN sync so your phone and laptop stay in sync without cloud accounts, servers, ads, or tracking.\n\nOriginal app and design by @InlitX — fork and LAN sync maintained by @kamal-v8.',
               duration: const Duration(milliseconds: 2200),
               delay: const Duration(milliseconds: 1400),
               style: storyStyle,
@@ -193,19 +195,29 @@ class _AboutPageState extends State<AboutPage> {
                 Expanded(
                   child: _LinkButton(
                     icon: LucideIcons.star,
-                    label: 'GitHub',
+                    label: 'Streak+ Repo',
                     onTap: () => _open(_kGitHubUrl),
                   ),
                 ),
                 const SizedBox(width: Express.groupGap),
                 Expanded(
                   child: _LinkButton(
-                    icon: LucideIcons.coffee,
-                    label: context.l10n.buy_coffee,
-                    onTap: () => _open(_kCoffeeUrl),
+                    icon: LucideIcons.heart,
+                    label: 'Original Streak',
+                    onTap: () => _open(_kUpstreamUrl),
                   ),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Entrance(
+            index: 4,
+            delay: _base,
+            child: _LinkButton(
+              icon: LucideIcons.coffee,
+              label: 'Buy @InlitX a coffee',
+              onTap: () => _open(_kCoffeeUrl),
             ),
           ),
 
@@ -213,8 +225,20 @@ class _AboutPageState extends State<AboutPage> {
           Entrance(
             index: 5,
             delay: _base,
-            child: Center(
-              child: _MadeBy(onTap: () => _open(_kProfileUrl)),
+            child: Column(
+              children: [
+                _CreditLine(
+                  prefix: 'Fork & LAN Sync by ',
+                  handle: '@kamal-v8',
+                  onTap: () => _open(_kForkProfileUrl),
+                ),
+                const SizedBox(height: 4),
+                _CreditLine(
+                  prefix: 'Based on Streak by ',
+                  handle: '@InlitX',
+                  onTap: () => _open(_kUpstreamProfileUrl),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 10),
@@ -256,26 +280,25 @@ class _AboutPageState extends State<AboutPage> {
   }
 }
 
-class _MadeBy extends StatelessWidget {
-  const _MadeBy({required this.onTap});
+class _CreditLine extends StatelessWidget {
+  const _CreditLine({
+    required this.prefix,
+    required this.handle,
+    required this.onTap,
+  });
 
+  final String prefix;
+  final String handle;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colors;
-    final text = context.l10n.made_by;
-    final handle = context.l10n.dev_handle;
-    final start = handle.isEmpty ? -1 : text.indexOf(handle);
     final style = TextStyle(
       fontSize: 14,
       fontWeight: FontWeight.w600,
       color: scheme.onSurface.withValues(alpha: 0.85),
     );
-
-    if (start < 0) {
-      return Text(text, textAlign: TextAlign.center, style: style);
-    }
 
     return Semantics(
       link: true,
@@ -288,7 +311,7 @@ class _MadeBy extends StatelessWidget {
           child: Text.rich(
             TextSpan(
               children: [
-                TextSpan(text: text.substring(0, start)),
+                TextSpan(text: prefix),
                 TextSpan(
                   text: handle,
                   style: TextStyle(
@@ -296,7 +319,6 @@ class _MadeBy extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                TextSpan(text: text.substring(start + handle.length)),
               ],
             ),
             textAlign: TextAlign.center,

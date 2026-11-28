@@ -38,15 +38,18 @@ All custom LAN sync code is isolated to minimize merge conflicts:
   - `test/lan_sync_test.dart`
   - `docs/FORK_SYNC.md`
 - **Minimal upstream hooks**:
-  - `android/app/src/main/AndroidManifest.xml` (network permissions + `networkSecurityConfig`)
+  - `android/app/src/main/AndroidManifest.xml` (network permissions + `networkSecurityConfig` + `Streak+` label)
+  - `android/app/src/main/kotlin/com/streak/app/MainActivity.kt` (`WifiManager.MulticastLock` handler `"setMulticastLock"` for Android UDP discovery)
   - `ios/Runner/Info.plist` (`NSLocalNetworkUsageDescription`)
   - `lib/core/database/local_store.dart` (`_tracking` flag)
   - `lib/services/backup_service.dart` (`snapshotPayload` + `allowEmpty`)
   - `lib/services/folder_sync.dart` (`_fullSync` + `absorbRemote`)
   - `lib/services/auto_sync.dart` (`LanSyncService.instance.notifyLocalChange()`)
+  - `lib/services/notification_service.dart` (`Streak+` Windows app name)
   - `lib/main.dart` (home-screen widget sync hook in `widgetActionEntrypoint`)
   - `lib/app/home_shell.dart` (`LanSyncService` lifecycle hooks)
-  - `lib/features/settings/pages/*settings_page.dart` (one LAN Sync row in Data section)
+  - `lib/features/onboarding/pages/onboarding_page.dart` (`Streak+` welcome title)
+  - `lib/features/settings/settings_actions.dart`, `widgets/support_thanks.dart`, `pages/about_page.dart`, and `pages/*settings_page.dart` (one LAN Sync row in Data section, `Streak+` branding/version, `John Doe` empty default profile, and fork + upstream `@InlitX` credits)
   - `.github/workflows/build-apk.yml` (tag-triggered release + debug signing fallback when keystore secrets are unset)
   - Branding (`Streak+` name, `com.streak.plus` Android `applicationId`, teal/`+` icons in `assets/` + `android/` + `windows/`, `README.md` Obtainium badge, `pubspec.yaml` versionCode, and `"Based on Streak by InlitX"` in `lib/features/settings/pages/about_page.dart`)
 

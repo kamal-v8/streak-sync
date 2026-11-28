@@ -35,8 +35,9 @@ import 'package:streak/services/import_service.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const kGitHubUrl = 'https://github.com/InlitX/streak';
-const kIssuesUrl = 'https://github.com/InlitX/streak/issues';
+const kGitHubUrl = 'https://github.com/kamal-v8/streak-sync';
+const kIssuesUrl = 'https://github.com/kamal-v8/streak-sync/issues';
+const kUpstreamGitHubUrl = 'https://github.com/InlitX/streak';
 const kCoffeeUrl = 'https://ko-fi.com/inlitx';
 const kSiteUrl = 'https://inlitx.github.io/streak';
 
@@ -492,7 +493,7 @@ class SettingsActions {
   static Future<void> shareWithFriend(BuildContext context) async {
     try {
       await Share.share(
-        context.l10n.share_friends_message,
+        'I track my habits with Streak+ — a free, open-source habit tracker with direct LAN sync between phone and laptop: $kGitHubUrl',
         sharePositionOrigin: shareOrigin(context),
       );
     } catch (_) {

@@ -1,9 +1,9 @@
 name: streak
-description: "Streak: a minimal habit tracker that helps you build lasting streaks."
+description: "Streak+: a minimal habit tracker with direct LAN sync."
 
 publish_to: 'none'
 
-version: 2.11.0+23
+version: 2.11.0-lan.4+24
 
 environment:
   sdk: ^3.9.2

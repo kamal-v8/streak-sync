@@ -2,9 +2,11 @@ package com.streak.app
 
 import android.app.NotificationManager
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.net.wifi.WifiManager
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -15,6 +17,7 @@ class MainActivity : FlutterFragmentActivity() {
     private val channelName = "streak/app_icon"
     private var channel: MethodChannel? = null
     private var focusChannel: MethodChannel? = null
+    private var multicastLock: WifiManager.MulticastLock? = null
     private var wasNight: Boolean? = null
 
     private val aliases = mapOf(
@@ -67,6 +70,10 @@ class MainActivity : FlutterFragmentActivity() {
                             resources.getColor(android.R.color.system_accent1_500, theme)
                         else null,
                     )
+                    "setMulticastLock" -> {
+                        setMulticastLock(call.argument<Boolean>("enabled") ?: false)
+                        result.success(true)
+                    }
                     else -> result.notImplemented()
                 }
             }
@@ -74,10 +81,32 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     override fun onDestroy() {
+        setMulticastLock(false)
         if (live === this) live = null
         FocusBridge.detach(focusChannel)
         SoundBridge.detach()
         super.onDestroy()
+    }
+
+    private fun setMulticastLock(enabled: Boolean) {
+        try {
+            if (enabled) {
+                if (multicastLock == null) {
+                    val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
+                    multicastLock = wifi?.createMulticastLock("streak_lan_sync")?.apply {
+                        setReferenceCounted(false)
+                    }
+                }
+                if (multicastLock?.isHeld == false) {
+                    multicastLock?.acquire()
+                }
+            } else {
+                if (multicastLock?.isHeld == true) {
+                    multicastLock?.release()
+                }
+            }
+        } catch (_: Exception) {
+        }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

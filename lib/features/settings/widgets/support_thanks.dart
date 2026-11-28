@@ -29,7 +29,7 @@ class SupportThanks extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            context.l10n.support_thanks_body,
+            'Streak+ is free, open source, and ad-free — forked with LAN sync on top of Streak by @InlitX.\n\nIf you find it helpful, star Streak+ on GitHub or support the original creator @InlitX.',
             textAlign: TextAlign.center,
             style: sheetBodyStyle(context, size: 14).copyWith(height: 1.45),
           ),
