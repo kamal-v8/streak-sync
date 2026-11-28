@@ -66,6 +66,9 @@ class BackupData {
 class BackupService {
   const BackupService._();
 
+  static Map<String, Object?> snapshotPayload() =>
+      _payload(LocalStore.readHabits().values.toList());
+
   static Map<String, Object?> _payload(List<Habit> habits) => {
         'app': 'streak',
         'version': _kBackupVersion,
@@ -355,7 +358,7 @@ class BackupService {
     }
   }
 
-  static BackupData parse(String raw) {
+  static BackupData parse(String raw, {bool allowEmpty = false}) {
     dynamic decoded;
     try {
       decoded = json.decode(raw);
@@ -413,7 +416,7 @@ class BackupService {
       days: _stamps(root['days']),
     );
 
-    if (data.isEmpty && data.deleted.isEmpty) {
+    if (!allowEmpty && data.isEmpty && data.deleted.isEmpty) {
       throw Exception('No habits found in that file');
     }
     return data;

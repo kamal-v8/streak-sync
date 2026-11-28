@@ -34,6 +34,8 @@ import 'package:streak/features/settings/widgets/minimal_settings_widgets.dart';
 import 'package:streak/features/settings/widgets/color_theme_sheet.dart';
 import 'package:streak/features/settings/widgets/settings_sheets.dart';
 import 'package:streak/features/settings/widgets/widget_style_list.dart';
+import 'package:streak/features/sync/lan_sync_sheet.dart';
+import 'package:streak/services/lan_sync.dart';
 
 class ExpressSettingsPage extends StatelessWidget {
   const ExpressSettingsPage({super.key});
@@ -967,6 +969,15 @@ List<Widget> _dataTiles(BuildContext context) {
             subtitle: context.l10n.refresh_now_sub,
             onTap: () => SettingsActions.refreshFolder(context),
           ),
+        ListenableBuilder(
+          listenable: LanSyncService.instance,
+          builder: (context, _) => ExpressTile(
+            icon: LucideIcons.wifi,
+            title: 'LAN Sync',
+            subtitle: lanSyncRowSubtitle(context),
+            onTap: () => showLanSyncSheet(context),
+          ),
+        ),
         if (DataFolderActions.available)
           ExpressTile(
             icon: LucideIcons.folderInput,

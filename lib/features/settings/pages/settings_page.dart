@@ -30,6 +30,8 @@ import 'package:streak/features/settings/widgets/color_theme_sheet.dart';
 import 'package:streak/features/settings/widgets/settings_sheets.dart';
 import 'package:streak/features/settings/widgets/support_thanks.dart';
 import 'package:streak/features/settings/widgets/widget_style_list.dart';
+import 'package:streak/features/sync/lan_sync_sheet.dart';
+import 'package:streak/services/lan_sync.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -944,6 +946,16 @@ class _ClassicDataPage extends StatelessWidget {
             onTap: () => SettingsActions.refreshFolder(context),
           ),
         ],
+        settingsDivider(context),
+        ListenableBuilder(
+          listenable: LanSyncService.instance,
+          builder: (context, _) => NavRow(
+            icon: LucideIcons.wifi,
+            title: 'LAN Sync',
+            subtitle: lanSyncRowSubtitle(context),
+            onTap: () => showLanSyncSheet(context),
+          ),
+        ),
         if (DataFolderActions.available) ...[
           settingsDivider(context),
           NavRow(

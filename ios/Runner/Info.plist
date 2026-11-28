@@ -84,6 +84,8 @@
 	<string>Streak uses the camera to take photos for your notes and habit covers.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Streak uses Face ID to unlock the app.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Streak uses the local network to sync habits and to-dos directly with your other devices.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Streak saves the cards and photos you export to your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

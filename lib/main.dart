@@ -37,6 +37,7 @@ import 'package:streak/services/focus_service.dart';
 import 'package:streak/services/folder_sync.dart';
 import 'package:streak/services/home_widget_service.dart';
 import 'package:streak/services/image_cleanup_service.dart';
+import 'package:streak/services/lan_sync.dart';
 import 'package:streak/services/notification_service.dart';
 import 'package:streak/core/shortcuts/app_shortcuts.dart';
 import 'package:streak/services/portable_traces.dart';
@@ -313,6 +314,9 @@ Future<void> widgetActionEntrypoint() async {
     await TodosWidgetService.sync(todos);
     await NotificationService().rescheduleTodos(todos);
     await BackupService.runAutoIfDue();
+    if (LanSyncService.instance.enabled && LanSyncService.instance.autoSync) {
+      await LanSyncService.instance.syncAll(quiet: true);
+    }
   } catch (e) {
     debugPrint('Widget action entrypoint failed: $e');
   }

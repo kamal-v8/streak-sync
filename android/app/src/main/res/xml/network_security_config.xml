@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow cleartext HTTP for local LAN peer-to-peer sync (RFC1918 / Tailscale).
+         Every LAN sync request is authenticated with HMAC-SHA256 using the shared
+         pairing code. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
