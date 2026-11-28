@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Streak, a minimal, private, ad-free habit tracker" width="100%" />
+<img src="assets/banner.png" alt="Streak+, a minimal, private, ad-free habit tracker" width="100%" />
 
 </div>
 
@@ -42,12 +42,12 @@ Log a habit in a single tap, keep your momentum, watch your streaks grow, and sy
 <br/>
 
 <sub>
+  <a href="#overview">Overview</a> ·
   <a href="#features">Features</a> ·
   <a href="#coming-from-another-app">Import</a> ·
   <a href="#download">Download</a> ·
-  <a href="#privacy">Privacy</a> ·
-  <a href="#translations">Translations</a> ·
-  <a href="#support">Support</a>
+  <a href="#privacy--lan-sync">Privacy &amp; LAN Sync</a> ·
+  <a href="#updating-from-upstream">Updating</a>
 </sub>
 
 </div>
@@ -74,11 +74,9 @@ Log a habit in a single tap, keep your momentum, watch your streaks grow, and sy
 
 ## Overview
 
-Streak is an open source habit tracker for Android, Windows and Linux. Make as
-many habits as you want, log them with one tap, and watch the grid, the streak
-counters and the statistics fill up.
+**Streak+** is a fork of [**Streak**](https://github.com/InlitX/streak) for Android, Windows and Linux that adds **direct peer-to-peer LAN sync** while keeping everything private on your own devices. Make as many habits as you want, log them with one tap, watch your streaks and statistics fill up, and sync seamlessly between your phone and laptop on the same network.
 
-Everything stays on your device. No account, no ads.
+No cloud accounts, no servers, no ads, no tracking.
 
 ---
 
@@ -150,7 +148,7 @@ Everything stays on your device. No account, no ads.
 - Light and dark themes, plus five app backgrounds: solid, gradient, dots,
   true-black OLED or a photo of your own
 - Cover photos, categories, drag-to-reorder, profile name and photo
-- Three launcher icons, so Streak matches the rest of your home screen
+- Three launcher icons (with Material You themed support), so Streak+ matches the rest of your home screen
 - A burst of confetti the day you finish everything
 - **Tablets** get a layout of their own: a side rail, habits in columns and
   to-dos laid out as a board
@@ -179,6 +177,9 @@ Everything stays on your device. No account, no ads.
 
 ### Your data
 
+- **LAN Sync** (`Settings → Data → LAN Sync`): sync habits, completions, to-dos,
+  notes, and photos directly between your phone and laptop on the same Wi-Fi
+  or Tailscale network using a shared pairing code
 - **Import** from Loop Habit Tracker, HabitKit, Habitica and HabitBull,
   history and streaks included, or any CSV with a habit and a date
 - Backup and restore with a single file you keep yourself
@@ -198,7 +199,7 @@ Everything stays on your device. No account, no ads.
 <details>
 <summary><b>How the import works</b></summary>
 
-Bring your history with you. Streak reads exports from **Loop Habit Tracker**,
+Bring your history with you. Streak+ reads exports from **Loop Habit Tracker**,
 **HabitKit**, **Habitica** and **HabitBull**, so your past days and your streaks
 survive the move. Any other CSV works too, as long as it has a habit and a date.
 
@@ -277,108 +278,20 @@ your phone.
 
 ---
 
-## Translations
+## Updating from Upstream
 
-Translations are managed on [**Weblate**](https://hosted.weblate.org/engage/streak/):
-no coding needed, just short phrases you translate in your browser. New
-languages are welcome.
-
-[![Translation status per language](https://hosted.weblate.org/widget/streak/app-strings/multi-auto.svg)](https://hosted.weblate.org/engage/streak/)
-
-How it works → [**TRANSLATING.md**](TRANSLATING.md)
+This fork tracks [`InlitX/streak`](https://github.com/InlitX/streak) as `upstream` and keeps LAN sync & branding changes modular so upstream updates merge cleanly. See [docs/FORK_SYNC.md](docs/FORK_SYNC.md) for the exact workflow.
 
 ---
 
-## Contributing
-
-Bug reports, ideas and pull requests are all welcome, see
-[**CONTRIBUTING.md**](CONTRIBUTING.md). For anything larger than a fix, open an
-issue first so we can agree on the direction.
-
----
-
-## Contact
-
-For anything that doesn't fit in an issue, write to
-[**inlitx@proton.me**](mailto:inlitx@proton.me).
-
----
-
-## Inspiration
-
-<details>
-<summary><b>The apps that shaped Streak</b></summary>
-
-These are the apps Streak learned from:
-
-- **[Loop Habit Tracker](https://github.com/iSoron/uhabits)**, for proving a
-  habit tracker can be free, offline and still excellent.
-- **[Grit](https://github.com/shub39/Grit)**, for the small motions that make a
-  list feel alive.
-- **[HabitKit](https://www.habitkit.app/)**, for how good a year of history
-  looks as a coloured grid.
-- **[Habitica](https://github.com/habitRPG/habitica)**, for treating showing up
-  as something worth celebrating.
-
-The island you build in the gamification tab is drawn with
-**[Mykonos Island Voxels](https://github.com/boona13/mykonos-island-voxels)** by
-boona13, an MIT licensed set of isometric voxel art. Thank you for putting it
-out there for anyone to use.
-
-The streak flame on the home screen widgets is the fire from
-**[Fluent Emoji](https://github.com/microsoft/fluentui-emoji)** by Microsoft,
-released under the MIT license.
-
-</details>
-
----
-
-## Support
+## Upstream & Support
 
 <div align="center">
 
-Streak is free, open source and free of ads, and it stays that way.
+**Streak+** is based on [**Streak**](https://github.com/InlitX/streak) by [**InlitX**](https://github.com/InlitX), free and open source under the <a href="LICENSE"><b>GNU GPLv3</b></a> (with the <a href="ADDITIONAL_TERMS.md">attribution term</a> of section 7(b)).
 
-If you want to give something back, a star, a translation or a clear bug report
-help as much as a coffee does.
+If you enjoy Streak+, consider starring [**InlitX/streak**](https://github.com/InlitX/streak) or supporting the original author:
 
-<a href="https://ko-fi.com/inlitx"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" height="38" /></a>
-
-<sub><b>Crypto wallets</b></sub>
-
-<table align="center">
-  <tr>
-    <td align="center" width="130"><img src="assets/crypto/bitcoin.svg" width="22" alt="Bitcoin" /><br/><sub><b>Bitcoin</b></sub></td>
-    <td><code>bc1qm0r4pg8nknnjh3a7n2t63ckafhsz8jdd6qer29</code></td>
-  </tr>
-  <tr>
-    <td align="center" width="130"><img src="assets/crypto/ethereum.svg" width="22" alt="Ethereum" /><br/><sub><b>Ethereum</b></sub></td>
-    <td><code>0x34b7A5552132cBca150Ae29c1E632faA49430e1a</code></td>
-  </tr>
-  <tr>
-    <td align="center" width="130"><img src="assets/crypto/solana.svg" width="22" alt="Solana" /><br/><sub><b>Solana</b></sub></td>
-    <td><code>DC8dNEUNJhWdtBHBZAn4FTheVC3W4PtkGhbazvtk17Jo</code></td>
-  </tr>
-  <tr>
-    <td align="center" width="130"><img src="assets/crypto/monero.svg" width="22" alt="Monero" /><br/><sub><b>Monero</b></sub></td>
-    <td><code>44SECMEf3rfV228kpy3Gs48wLmLXnq231gAMG7ULYoCWBWLYLHdwYV7YFkhMk31DR5P7SRAyRPyhkYaehtgEoajASz7qubq</code></td>
-  </tr>
-</table>
-
-<br/>
-<br/>
-
-<a href="https://www.star-history.com/?repos=InlitX%2Fstreak&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=InlitX/streak&type=date&theme=dark&legend=top-left&sealed_token=aNqDTOocHK1NkSrMsZrD1iFDpo1AtZvvUo3ZqETCzSujh-eSh0ekwpay4FpVGocizt1wmR5QWrkuMUAl2r9yllwF4v9e3tnsI6c1lv0upumuFVgsXGvAwA" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=InlitX/streak&type=date&legend=top-left&sealed_token=aNqDTOocHK1NkSrMsZrD1iFDpo1AtZvvUo3ZqETCzSujh-eSh0ekwpay4FpVGocizt1wmR5QWrkuMUAl2r9yllwF4v9e3tnsI6c1lv0upumuFVgsXGvAwA" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=InlitX/streak&type=date&legend=top-left&sealed_token=aNqDTOocHK1NkSrMsZrD1iFDpo1AtZvvUo3ZqETCzSujh-eSh0ekwpay4FpVGocizt1wmR5QWrkuMUAl2r9yllwF4v9e3tnsI6c1lv0upumuFVgsXGvAwA" />
- </picture>
-</a>
-
-<br/>
-<br/>
-
-Released under the <a href="LICENSE"><b>GNU GPLv3</b></a>, with the <a href="ADDITIONAL_TERMS.md">attribution term</a> of its section 7(b).
+<a href="https://ko-fi.com/inlitx"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support InlitX on Ko-fi" height="38" /></a>
 
 </div>
