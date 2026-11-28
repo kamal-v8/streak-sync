@@ -12,13 +12,15 @@
 
 <div align="center">
 
-### Streak
+### Streak+
 
-<img src="assets/icon.svg" width="72" alt="Streak logo" />
+<img src="assets/icon.svg" width="72" alt="Streak+ logo" />
 
-### A minimal, private, ad-free habit tracker
+### A minimal, private, ad-free habit tracker with direct LAN sync
 
-Log a habit in a single tap, keep your momentum, and watch your streaks grow.
+Log a habit in a single tap, keep your momentum, watch your streaks grow, and sync directly between your phone and laptop on the same network.
+
+<sub>Based on <a href="https://github.com/InlitX/streak">Streak</a> by InlitX</sub>
 
 <br/>
 
@@ -28,21 +30,14 @@ Log a habit in a single tap, keep your momentum, and watch your streaks grow.
   <img alt="Android" src="https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white" />
   <img alt="License GPLv3" src="https://img.shields.io/badge/License-GPLv3-7C3AED?style=flat&logo=gnu&logoColor=white" />
   <img alt="No ads, no tracking" src="https://img.shields.io/badge/No%20ads%20%C2%B7%20No%20tracking-22C55E?style=flat&logo=shield&logoColor=white" />
-  <img alt="Downloads" src="https://img.shields.io/github/downloads/InlitX/streak/total?style=flat&logo=github&logoColor=white&label=Downloads&color=7C3AED" />
+  <img alt="Downloads" src="https://img.shields.io/github/downloads/kamal-v8/streak-sync/total?style=flat&logo=github&logoColor=white&label=Downloads&color=0D9488" />
 </p>
-<a href="https://trendshift.io/repositories/79460?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-79460" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/79460" alt="InlitX%2Fstreak | Trendshift" width="250" height="55"/></a>
 
 <br/>
 
-<a href="https://f-droid.org/packages/com.streak.app/"><img alt="Get it on F-Droid" src="assets/badges/get-it-on-fdroid.png" height="60" /></a>
+<a href="https://github.com/kamal-v8/streak-sync/releases"><img alt="Get it on GitHub" src="assets/badges/get-it-on-github.png" height="60" /></a>
 &nbsp;
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.streak.app?repo=main"><img alt="Get it on IzzyOnDroid" src="assets/badges/get-it-on-izzyondroid.png" height="60" /></a>
-&nbsp;
-<a href="https://www.openapk.net/streak/com.streak.app/"><img alt="Get it on OpenAPK" src="assets/badges/get-it-on-openapk.png" height="60" /></a>
-&nbsp;
-<a href="https://github.com/InlitX/streak/releases"><img alt="Get it on GitHub" src="assets/badges/get-it-on-github.png" height="60" /></a>
-&nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.streak.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FInlitX%2Fstreak%22%2C%22author%22%3A%22InlitX%22%2C%22name%22%3A%22Streak%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22Streak%20is%20an%20open%20source%20habit%20tracker%20for%20Android.%20Build%20habits%20with%20one%20tap%2C%20watch%20your%20progress%20grow%2C%20and%20keep%20everything%20on%20your%20device.%20No%20accounts%2C%20no%20ads%2C%20no%20tracking.%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D"><img alt="Get it on Obtainium" src="assets/badges/get-it-on-obtainium.png" height="60" /></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.streak.plus%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fkamal-v8%2Fstreak-sync%22%2C%22author%22%3A%22kamal-v8%22%2C%22name%22%3A%22Streak%2B%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22dontSortReleasesList%5C%22%3Afalse%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22Streak%2B%20is%20a%20fork%20of%20Streak%20with%20built-in%20peer-to-peer%20LAN%20sync%20between%20your%20phone%20and%20laptop.%20No%20accounts%2C%20no%20cloud%20servers%2C%20no%20ads%2C%20no%20tracking.%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D"><img alt="Get it on Obtainium" src="assets/badges/get-it-on-obtainium.png" height="60" /></a>
 
 <br/>
 
@@ -215,12 +210,9 @@ survive the move. Any other CSV works too, as long as it has a habit and a date.
 
 ## Download
 
-[**F-Droid**](https://f-droid.org/packages/com.streak.app/) is the easiest way:
-it installs Streak and keeps it updated for you. It's also on
-[**IzzyOnDroid**](https://apt.izzysoft.de/fdroid/index/apk/com.streak.app?repo=main)
-and [**OpenAPK**](https://www.openapk.net/streak/com.streak.app/).
+[**Obtainium**](https://github.com/ImranR98/Obtainium) is the easiest way on Android: tap the Obtainium badge above or add `https://github.com/kamal-v8/streak-sync` to keep **Streak+** (`com.streak.plus`) updated from [**Releases**](https://github.com/kamal-v8/streak-sync/releases).
 
-Streak runs on Android, Windows and Linux:
+Streak+ runs on Android, Windows and Linux:
 
 | Platform | Status |
 |----------|--------|
@@ -233,7 +225,7 @@ Streak runs on Android, Windows and Linux:
 <details>
 <summary><b>Linux</b></summary>
 
-Two files on the [**Releases**](https://github.com/InlitX/streak/releases) page,
+Two files on the [**Releases**](https://github.com/kamal-v8/streak-sync/releases) page,
 both for 64-bit x86:
 
 | File | For |
@@ -242,8 +234,7 @@ both for 64-bit x86:
 | `Streak-linux-x64.tar.gz` | Unpack anywhere and run `Streak` |
 
 The Linux build has only just landed, so expect some rough edges. Reminders ring
-while Streak is open. If something does not work, open an issue and I will fix
-them as they come.
+while Streak+ is open.
 
 </details>
 
@@ -251,7 +242,7 @@ them as they come.
 <summary><b>Install the APK yourself</b></summary>
 
 Prefer the raw APK? It's on the
-[**Releases**](https://github.com/InlitX/streak/releases) page, one file per
+[**Releases**](https://github.com/kamal-v8/streak-sync/releases) page, one file per
 phone type so each download stays small:
 
 | APK | For |
@@ -263,12 +254,12 @@ phone type so each download stays small:
 Runs on **Android 9 (Pie) and newer**.
 
 If you install the APK yourself, [**Obtainium**](https://github.com/ImranR98/Obtainium)
-keeps it updated: add `https://github.com/InlitX/streak` and it will follow the
+keeps it updated: add `https://github.com/kamal-v8/streak-sync` and it will follow the
 Releases page, tell you when a new version is out and pick the right APK for
 your phone.
 
 > [!NOTE]
->Streak isn't on the Play Store. Since the APK doesn't come from a store,
+>Streak+ isn't on the Play Store. Since the APK doesn't come from a store,
 >Android may ask you to allow installs from your browser or file manager the
 >first time.
 
@@ -276,14 +267,13 @@ your phone.
 
 ---
 
-## Privacy
+## Privacy & LAN Sync
 
 > [!IMPORTANT]
->Streak **never connects to the internet**, and that is a core rule, not a
->setting. On Android it does not even ask for the internet permission. There
->are no analytics, no ads, no accounts and no servers: your data never leaves
->your device. If you want a copy somewhere else, such as a cloud drive, you
->export it and put it there yourself. Links you tap open in your browser.
+>Streak+ has **no accounts, no cloud servers, no analytics, no ads, and no tracking**.
+>Network permissions are used **only** for optional **LAN Sync** (`Settings → Data → LAN Sync`)
+>so your own devices on the same Wi-Fi/network can sync habits, to-dos, notes, and photos directly
+>using HMAC-SHA256 authentication with your pairing code. See [docs/FORK_SYNC.md](docs/FORK_SYNC.md).
 
 ---
 
